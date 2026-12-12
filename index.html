@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111d">
+<title>Sniper Shop | نمایشگاه خودرو</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+:root{--bg:#070d15;--panel:#0d1724;--panel2:#101f30;--line:rgba(125,180,220,.15);--blue:#159cff;--cyan:#5bc8ff;--text:#eef7ff;--muted:#8da4b9;--gold:#e6c27a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#102d48 0,transparent 42%),var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}.container{width:min(1180px,92%);margin:auto}.topline{height:3px;background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),transparent)}
+header{position:sticky;top:0;z-index:20;background:rgba(6,13,22,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.5px}.brandmark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#36b5ff,#07518e);display:grid;place-items:center;box-shadow:0 7px 25px #0879c755;font-size:21px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px;font-weight:600}.links{display:flex;align-items:center;gap:25px;color:#b9c9d8;font-size:13px}.links a:hover{color:var(--cyan)}.nav-actions{display:flex;gap:9px}.btn{border:1px solid var(--line);background:#102236;color:var(--text);border-radius:11px;padding:10px 16px;font-weight:700;font-size:12px;transition:.2s}.btn:hover{border-color:var(--blue);transform:translateY(-2px)}.btn.primary{border:0;background:linear-gradient(110deg,#0877ca,#21a9ff);box-shadow:0 8px 25px #078be533}.hamb{display:none}
+.hero{padding:65px 0 48px;min-height:500px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #168bd34d;color:#70caff;background:#0a2940;padding:7px 12px;border-radius:99px;font-size:11px}.dot{width:7px;height:7px;background:#35b7ff;border-radius:50%;box-shadow:0 0 12px #35b7ff}.hero h1{font-size:clamp(38px,5vw,65px);line-height:1.22;margin:20px 0 14px;font-weight:900}.hero h1 span{background:linear-gradient(90deg,#f3fbff,#42baff);-webkit-background-clip:text;color:transparent}.hero p{color:var(--muted);line-height:2.1;max-width:520px;font-size:14px}.hero-buttons{display:flex;gap:12px;margin-top:27px;flex-wrap:wrap}.hero-visual{height:355px;border:1px solid #2676a04a;border-radius:25px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#12659b77,transparent 55%),linear-gradient(145deg,#10263a,#07111d 65%);display:flex;align-items:center;justify-content:center}.hero-visual:before,.hero-visual:after{content:"";position:absolute;border:1px solid #45baff22;border-radius:50%;width:390px;height:390px}.hero-visual:after{width:290px;height:290px}.hero-car{font-size:130px;filter:drop-shadow(0 22px 18px #000);z-index:1;transform:scaleX(-1)}.hero-caption{position:absolute;bottom:22px;right:24px;left:24px;display:flex;justify-content:space-between;align-items:end;z-index:2}.hero-caption strong{font-size:17px}.hero-caption small{display:block;color:#9bb6cb;font-size:10px;margin-top:4px}.hero-caption b{color:#65c8ff;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px auto 70px}.stat{padding:20px;background:linear-gradient(145deg,#0e1b29,#0a1420);border:1px solid var(--line);border-radius:15px}.stat strong{font-size:25px;color:#66c6ff;display:block}.stat span{font-size:11px;color:var(--muted)}
+.section{padding:38px 0 70px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.kicker{color:#54baff;font-size:11px;font-weight:800;letter-spacing:1px}.section h2{font-size:29px;margin:7px 0 0}.section-head p{color:var(--muted);font-size:12px;margin:0}.shop-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.search{flex:1;min-width:190px;background:#0d1926;border:1px solid var(--line);border-radius:11px;padding:12px 15px;color:white;outline:none}.search:focus{border-color:var(--blue)}.filter{background:#0d1926;border:1px solid var(--line);border-radius:11px;color:#cde2f3;padding:10px 14px;outline:none}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.chip{padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:#0c1723;color:#9eb4c7;font-size:11px}.chip.active,.chip:hover{background:#0d3a5b;border-color:#168bd3;color:#fff}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.product{border:1px solid var(--line);background:linear-gradient(155deg,#102033,#0b1420);border-radius:17px;overflow:hidden;transition:.25s}.product:hover{transform:translateY(-5px);border-color:#258dca88;box-shadow:0 16px 35px #0005}.product-art{height:175px;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse at 50% 80%,#15598766,transparent 60%),linear-gradient(135deg,#142b40,#0b1521)}.product-art:after{content:"";position:absolute;bottom:22px;width:70%;height:1px;background:linear-gradient(90deg,transparent,#48baff88,transparent)}.car-icon{font-size:76px;filter:drop-shadow(0 15px 10px #0009);transform:scaleX(-1)}.tag{position:absolute;top:13px;right:13px;font-size:9px;background:#0a3451;color:#77ceff;border:1px solid #1e6c9a88;border-radius:99px;padding:5px 9px}.product-info{padding:16px}.product-info h3{margin:0 0 6px;font-size:15px}.product-info p{color:var(--muted);font-size:10px;margin:0 0 15px}.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}.price{color:#69caff;font-size:12px;font-weight:800}.price small{display:block;color:#7f94a8;font-size:9px;font-weight:400}.product-bottom button{padding:8px 11px;font-size:10px}
+.empty{grid-column:1/-1;text-align:center;padding:45px;color:var(--muted);border:1px dashed var(--line);border-radius:15px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{padding:22px;border:1px solid var(--line);border-radius:15px;background:#0c1825}.feature .ico{width:42px;height:42px;display:grid;place-items:center;background:#0c3450;border-radius:12px;font-size:19px}.feature h3{font-size:14px;margin:15px 0 6px}.feature p{font-size:11px;line-height:1.9;color:var(--muted);margin:0}
+.banner{margin:0 auto 75px;border:1px solid #2589c44a;border-radius:20px;padding:35px;background:radial-gradient(ellipse at 80% 50%,#0e5b8b66,transparent 55%),#0d1a28;display:flex;align-items:center;justify-content:space-between;gap:20px}.banner h2{margin:0 0 8px;font-size:24px}.banner p{margin:0;color:var(--muted);font-size:12px}
+footer{border-top:1px solid var(--line);padding:30px 0 24px;color:var(--muted);font-size:11px}.developer-credit{margin-top:10px;color:#d9eaf7;font-size:12px}.developer-credit a{color:#65c8ff;font-weight:800}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{color:white;font-weight:900;font-size:16px}
+.modal-backdrop{position:fixed;inset:0;background:#02070dcc;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(520px,100%);background:#0e1b29;border:1px solid #267eae66;border-radius:18px;padding:23px;box-shadow:0 25px 80px #000b;max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal h3{margin:0}.close{background:#1b2b3c;color:white;border:0;border-radius:8px;padding:6px 10px}.modal p{color:var(--muted);font-size:12px;line-height:1.9}.field{width:100%;margin:7px 0 12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#09131f;color:white;outline:none}.cart-line{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.toast{position:fixed;bottom:20px;left:20px;background:#0d3852;border:1px solid #218ac7;color:white;padding:12px 17px;border-radius:11px;z-index:80;display:none;font-size:12px}
+
+/* SNIPER 3D INTERACTION LAYER */
+.product,.shop-card,.feature,.stat,.banner,.hero-visual,.btn{transform-style:preserve-3d;perspective:1000px}
+.product{will-change:transform;transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .3s}
+.product:hover{transform:translateY(-9px) rotateX(3deg) rotateY(-2deg) translateZ(12px);box-shadow:0 28px 48px #0009,0 0 24px #159cff20}
+.product:active,.shop-card:active,.btn:active{transform:scale(.965) translateZ(-8px)}
+.product-art{transform-style:preserve-3d;overflow:hidden}
+.product-art:before{content:"";position:absolute;inset:-60% -30%;background:linear-gradient(115deg,transparent 38%,#ffffff18 48%,transparent 58%);transform:translateX(-70%) rotate(12deg);transition:transform .8s;pointer-events:none}
+.product:hover .product-art:before{transform:translateX(70%) rotate(12deg)}
+.car-icon{transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .4s}
+.product:hover .car-icon{transform:scaleX(-1) translateZ(35px) scale(1.13) rotate(-3deg);filter:drop-shadow(0 22px 18px #159cff66)}
+.shop-card{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .3s;transform:perspective(900px) rotateX(0) rotateY(0)}
+.shop-card:hover{transform:perspective(900px) rotateX(5deg) rotateY(-4deg) translateY(-7px) translateZ(12px);box-shadow:0 24px 38px #0008,0 0 24px #159cff22}
+.shop-card.active{transform:perspective(900px) translateZ(10px);box-shadow:0 0 0 1px #159cff55,0 16px 35px #0879c733}
+.feature,.stat{transition:transform .45s,box-shadow .4s}
+.feature:hover,.stat:hover{transform:perspective(800px) rotateX(4deg) translateY(-6px) translateZ(8px);box-shadow:0 18px 34px #0007,0 0 20px #159cff18}
+.hero-visual{transition:transform .6s;transform:perspective(1100px) rotateY(-2deg)}
+.hero-visual:hover{transform:perspective(1100px) rotateY(3deg) rotateX(2deg) translateZ(10px)}
+.modal-backdrop{perspective:1400px;backdrop-filter:blur(8px)}
+.modal{transform:translateY(45px) rotateX(-16deg) rotateY(5deg) scale(.82);opacity:0;filter:blur(5px);transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .35s,filter .4s;box-shadow:0 40px 100px #000d,0 0 45px #078be533}
+.modal-backdrop.show .modal{transform:translateY(0) rotateX(0) rotateY(0) scale(1);opacity:1;filter:blur(0)}
+.modal-backdrop.closing .modal{transform:translateY(25px) rotateX(12deg) scale(.9);opacity:0}
+.modal .product-art{box-shadow:inset 0 0 35px #159cff22,0 15px 35px #0007}
+.btn{transition:transform .35s,box-shadow .35s,filter .3s}
+.btn:hover{transform:translateY(-3px) translateZ(8px);box-shadow:0 12px 25px #078be544;filter:brightness(1.12)}
+.nav a,.banner a{transition:transform .3s,color .3s}.nav a:hover{transform:translateY(-2px)}
+.section{scroll-margin-top:90px}
+@keyframes sectionReveal{from{opacity:0;transform:translateY(25px) rotateX(5deg);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.section.reveal-in{animation:sectionReveal .7s both}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+@media(max-width:850px){.links{display:none}.hamb{display:block}.hero{grid-template-columns:1fr;padding-top:45px}.hero-visual{height:280px}.products{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.nav{height:66px}.nav-actions .login{display:none}.brandmark{width:37px;height:37px}.hero{padding:35px 0}.hero h1{font-size:39px}.hero-visual{height:230px}.hero-car{font-size:95px}.section h2{font-size:23px}.section-head{align-items:start;flex-direction:column}.products{grid-template-columns:1fr 1fr;gap:10px}.product-art{height:125px}.car-icon{font-size:57px}.product-info{padding:11px}.product-info h3{font-size:12px}.product-info p{font-size:9px}.product-bottom{align-items:start;flex-direction:column}.product-bottom button{width:100%}.feature-grid{grid-template-columns:1fr}.banner{padding:23px;align-items:start;flex-direction:column}.stats{gap:8px}.stat{padding:15px}.stat strong{font-size:21px}}
+
+.shop-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:6px 0 24px}
+.shop-card{position:relative;text-align:right;padding:18px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#10263a,#0a1521);color:var(--text);min-height:118px;transition:.22s;overflow:hidden}
+.shop-card:before{content:"";position:absolute;inset:auto -25px -50px auto;width:110px;height:110px;border-radius:50%;background:#159cff18;filter:blur(2px)}
+.shop-card:hover,.shop-card.active{border-color:#159cff;transform:translateY(-3px);box-shadow:0 12px 28px #0005, inset 0 0 0 1px #159cff22}
+.shop-card.active{background:linear-gradient(145deg,#103755,#0b1c2b)}
+.shop-card .shop-icon{font-size:25px;display:block;margin-bottom:8px}
+.shop-card strong{display:block;font-size:13px;position:relative;z-index:1}
+.shop-card small{display:block;color:var(--muted);font-size:10px;margin-top:5px;position:relative;z-index:1}
+.shop-count{position:absolute;left:13px;top:14px;color:#70caff;font-size:10px}
+.shop-current{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:5px 0 18px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:#0c1926}
+.shop-current strong{font-size:14px}.shop-current span{color:var(--muted);font-size:11px}
+@media(max-width:850px){.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.shop-card{padding:13px 11px;min-height:105px}.shop-card strong{font-size:11px}.shop-card small{font-size:9px}.shop-current{align-items:flex-start;flex-direction:column}}
+
+</style>
+
+<style id="sniper-3d-upgrade">
+/* Sniper Shop — cinematic 3D depth layer */
+:root{--depth-blue:#159cff;--depth-cyan:#69d5ff}
+body{perspective:1400px;background-image:radial-gradient(ellipse at 15% 20%,rgba(21,156,255,.10),transparent 34%),radial-gradient(ellipse at 85% 65%,rgba(28,110,170,.10),transparent 38%),radial-gradient(ellipse at 75% -10%,#102d48 0,transparent 42%)}
+.hero-visual{transform-style:preserve-3d;perspective:900px;box-shadow:inset 0 1px 0 #ffffff12,0 28px 65px #0008,0 0 45px #078bd51c;transition:transform .45s,border-color .4s}
+.hero-visual:hover{transform:rotateX(3deg) rotateY(-5deg) translateY(-5px);border-color:#45baff99}
+.hero-visual:before{transform:translateZ(22px);box-shadow:0 0 35px #159cff12}
+.hero-visual:after{transform:translateZ(42px)}
+.hero-car{transform:translateZ(75px) scaleX(-1);transition:transform .5s,filter .5s;filter:drop-shadow(0 28px 16px #000b) drop-shadow(0 0 18px #159cff55)}
+.hero-visual:hover .hero-car{transform:translateZ(100px) scaleX(-1) scale(1.09) rotateY(-8deg);filter:drop-shadow(0 32px 18px #000b) drop-shadow(0 0 25px #159cff99)}
+.stat,.feature,.banner,.shop-card,.product{transform-style:preserve-3d;box-shadow:0 12px 28px #0004,inset 0 1px 0 #ffffff0b}
+.stat{transition:transform .3s,box-shadow .3s,border-color .3s}
+.stat:hover{transform:translateY(-7px) rotateX(5deg) rotateY(-3deg);border-color:#159cff88;box-shadow:0 22px 35px #0007,0 0 24px #159cff18}
+.shop-card{perspective:700px;transition:transform .35s,border-color .35s,box-shadow .35s;background:linear-gradient(145deg,#17344d 0%,#0d1d2c 55%,#09131f 100%);box-shadow:0 13px 25px #0005,inset 0 1px 0 #ffffff12}
+.shop-card:before{transform:translateZ(25px);box-shadow:0 0 35px #159cff25}
+.shop-card:hover,.shop-card.active{transform:translateY(-7px) rotateX(5deg) rotateY(-3deg);box-shadow:0 22px 38px #0009,0 0 28px #159cff24,inset 0 1px 0 #ffffff20}
+.shop-card strong,.shop-card small,.shop-card .shop-icon,.shop-card .shop-count{position:relative;transform:translateZ(25px)}
+.product{position:relative;transition:transform .4s,border-color .4s,box-shadow .4s;box-shadow:0 13px 27px #0006,inset 0 1px 0 #ffffff0c}
+.product:hover{transform:translateY(-9px) rotateX(3deg) rotateY(-2deg);border-color:#35b7ff;box-shadow:0 25px 42px #0009,0 0 30px #159cff22}
+.product-art{transform-style:preserve-3d;perspective:650px;background:radial-gradient(ellipse at 50% 80%,#167ab477,transparent 58%),linear-gradient(145deg,#1a3b56,#0a1521)}
+.car-icon{transform:translateZ(35px) scaleX(-1);transition:transform .45s,filter .45s;filter:drop-shadow(0 20px 12px #000b) drop-shadow(0 0 10px #159cff22)}
+.product:hover .car-icon{transform:translateZ(65px) scaleX(-1) scale(1.13) rotateY(-12deg);filter:drop-shadow(0 24px 14px #000b) drop-shadow(0 0 20px #159cff66)}
+.product-info{transform:translateZ(12px)}
+.feature{transition:transform .35s,box-shadow .35s,border-color .35s}
+.feature:hover{transform:translateY(-7px) rotateX(4deg);border-color:#159cff88;box-shadow:0 22px 34px #0008,0 0 25px #159cff1c}
+.feature .ico{box-shadow:0 8px 18px #0006,0 0 18px #159cff20;transform:translateZ(22px)}
+.banner{box-shadow:0 24px 48px #0007,inset 0 1px 0 #ffffff15;transition:transform .35s,box-shadow .35s}
+.banner:hover{transform:translateY(-5px) rotateX(2deg);box-shadow:0 30px 55px #0009,0 0 30px #159cff20}
+.btn{box-shadow:0 7px 16px #0004;transition:transform .25s,box-shadow .25s,border-color .25s}
+.btn:hover{transform:translateY(-3px) translateZ(12px);box-shadow:0 12px 25px #0007,0 0 18px #159cff26}
+.modal{box-shadow:0 35px 100px #000d,0 0 35px #159cff20}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:560px){.hero-visual:hover,.shop-card:hover,.product:hover,.feature:hover,.banner:hover{transform:translateY(-3px)}.hero-car{transform:translateZ(25px) scaleX(-1)}}
+</style>
+
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="container nav">
+<a class="brand" href="#"><span class="brandmark">S</span><span>SNIPER<small>AUTOMOTIVE SHOP</small></span></a>
+<nav class="links"><a href="#home">خانه</a><a href="#shop">نمایشگاه خودرو</a><a href="#services">خدمات</a><a href="#about">درباره ما</a><a href="#contact">ارتباط با ما</a></nav>
+<div class="nav-actions"><button class="btn login" onclick="openModal('accountModal')">حساب کاربری</button><button class="btn primary" onclick="openCart()">سبد خرید <span id="cartCount">۰</span></button><button class="btn hamb" onclick="document.querySelector('.links').style.display=document.querySelector('.links').style.display==='flex'?'none':'flex'">☰</button></div>
+</div></header>
+<main id="home">
+<section class="container hero">
+<div><span class="eyebrow"><i class="dot"></i> دنیای خودروهای خاص</span><h1>فراتر از یک خرید؛<br><span>تجربه‌ی Sniper Shop</span></h1><p>به نمایشگاه اختصاصی Sniper Shop خوش آمدید. مجموعه‌ای از خودروهای خاص، اسپرت و لوکس را با تجربه‌ای متفاوت کشف کنید.</p><div class="hero-buttons"><a class="btn primary" href="#shop">مشاهده خودروها　↙</a><a class="btn" href="#about">درباره فروشگاه</a></div></div>
+<div class="hero-visual"><div class="hero-car">🏎️</div><div class="hero-caption"><div><strong>DRIVE YOUR DREAM</strong><small>قدرت، طراحی و شخصیت</small></div><b>SNIPER / 2026</b></div></div>
+</section>
+<section class="container stats">
+<div class="stat"><strong id="vehicleStat">۴۰+</strong><span>خودروی منتخب</span></div><div class="stat"><strong>۴</strong><span>کارشاپ اختصاصی</span></div><div class="stat"><strong>۲۴/۷</strong><span>ثبت درخواست آنلاین</span></div><div class="stat"><strong>۱۰۰٪</strong><span>تجربه دیجیتال</span></div>
+</section>
+<section class="container section" id="shop">
+<div class="section-head"><div><div class="kicker">SNIPER COLLECTION</div><h2>نمایشگاه خودرو</h2></div><p>خودروی مورد علاقه‌ات را پیدا کن.</p></div>
+<div class="shop-grid" id="shopGrid">
+<button class="shop-card active" data-shop="lixx"><span class="shop-count">۲۴ خودرو</span><span class="shop-icon">🏎️</span><strong>Auto Gallery Lixx</strong><small>سوپر اسپرت و لوکس</small></button>
+<button class="shop-card" data-shop="vargo"><span class="shop-count">۲۶ خودرو</span><span class="shop-icon">🚙</span><strong>Auto Gallery Vargo</strong><small>شاسی‌بلند و خودروهای خاص</small></button>
+<button class="shop-card" data-shop="iran"><span class="shop-count">۱۲ خودرو</span><span class="shop-icon">🚘</span><strong>Auto Gallery IranKhodro</strong><small>خودروهای ایرانی</small></button>
+<button class="shop-card" data-shop="bike"><span class="shop-count">۱۲ موتور</span><span class="shop-icon">🏍️</span><strong>BIKE24</strong><small>Motorcycle DS</small></button>
+</div>
+<div class="shop-current"><strong id="currentShopTitle">Auto Gallery Lixx</strong><span id="currentShopCount">۲۴ خودرو در این کارشاپ</span></div>
+<div class="shop-tools"><input id="search" class="search" placeholder="جست‌وجوی نام خودرو..." oninput="renderProducts()"><select id="sort" class="filter" onchange="renderProducts()"><option value="default">مرتب‌سازی پیش‌فرض</option><option value="az">نام خودرو: الف تا ی</option><option value="za">نام خودرو: ی تا الف</option></select></div>
+<div class="products" id="products"></div>
+</section>
+<section class="container section" id="services"><div class="section-head"><div><div class="kicker">WHY EUPHORIA</div><h2>خدمات ما</h2></div><p>تجربه خرید ساده، سریع و شفاف</p></div><div class="feature-grid">
+<div class="feature"><div class="ico">🚘</div><h3>مجموعه متنوع خودروها</h3><p>دسترسی به خودروهای اسپرت، سوپر اسپرت، لوکس و آفرودی در یک نمایشگاه.</p></div>
+<div class="feature"><div class="ico">⚡</div><h3>ثبت درخواست سریع</h3><p>خودروی مورد نظرت را انتخاب کن و درخواست خرید یا استعلام قیمت ثبت کن.</p></div>
+<div class="feature"><div class="ico">🛡️</div><h3>پشتیبانی سفارش</h3><p>جزئیات درخواست‌ها در پنل نمایشی ذخیره می‌شوند تا قابل پیگیری باشند.</p></div>
+</div></section>
+<section class="container banner" id="about"><div><h2>ماشین بعدی تو منتظرته.</h2><p>از بین مجموعه Sniper Shop انتخاب کن و درخواستت را ثبت کن.</p></div><a class="btn primary" href="#shop">ورود به نمایشگاه　↙</a></section>
+</main>
+<footer id="contact"><div class="container footer-row"><div><div class="footer-brand">SNIPER SHOP</div><p>نمایشگاه خودروهای خاص و اسپرت</p></div><div>خانه　 |　 نمایشگاه　 |　 خدمات　 |　 تماس با ما</div><div>© 2026 Sniper Shop. All rights reserved.<div class="developer-credit">Developed By <strong>Reza</strong>　|　تلگرام: <a href="https://t.me/AlsoSath" target="_blank" rel="noopener">@AlsoSath</a></div></div></div></div></footer>
+<div class="modal-backdrop" id="detailModal" onclick="backdropClose(event,'detailModal')"><div class="modal"><div class="modal-head"><h3 id="detailTitle">جزئیات خودرو</h3><button class="close" onclick="closeModal('detailModal')">✕</button></div><div id="detailContent"></div></div></div>
+<div class="modal-backdrop" id="cartModal" onclick="backdropClose(event,'cartModal')"><div class="modal"><div class="modal-head"><h3>سبد درخواست شما</h3><button class="close" onclick="closeModal('cartModal')">✕</button></div><div id="cartContent"></div></div></div>
+<div class="modal-backdrop" id="accountModal" onclick="backdropClose(event,'accountModal')"><div class="modal"><div class="modal-head"><h3>حساب کاربری</h3><button class="close" onclick="closeModal('accountModal')">✕</button></div><p>این نسخه نمایشی است. برای فعال‌سازی ورود واقعی، باید سرویس احراز هویت و پایگاه داده متصل شود.</p><label>ایمیل یا نام کاربری</label><input class="field" placeholder="نام کاربری"><label>رمز عبور</label><input class="field" type="password" placeholder="رمز عبور"><button class="btn primary" onclick="toast('ورود واقعی پس از اتصال بک‌اند فعال می‌شود.')">ورود</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const shopNames={lixx:'Auto Gallery Lixx',vargo:'Auto Gallery Vargo',iran:'Auto Gallery IranKhodro',bike:'BIKE24'};
+const cars=[
+["Porsche 911 Carrera S","lixx"],["Ferrari F40","lixx"],["Lamborghini Gallardo GT3","lixx"],["Tesla Roadster 2020","lixx"],["Lamborghini Huracan EVO Spyder","lixx"],["Bugatti Divo","lixx"],["Mercedes-Benz SLR 722 McLaren","lixx"],["Lamborghini Urus","lixx"],["BMW i8","lixx"],["BMW i8 Edition","lixx"],["BMW i8 Crock","lixx"],["Mercedes-Benz AMG GT","lixx"],["Bugatti Chiron","lixx"],["Porsche Boxter S","lixx"],["Lamborghini Huracan","lixx"],["Maserati Granturismo Sport","lixx"],["McLaren P1","lixx"],["Hennessey Venom F5","lixx"],["Koenigsegg Agera R","lixx"],["Lykan Hypersport","lixx"],["Chevrolet Corvette C8","lixx"],["Audi R8","lixx"],["Ford GT","lixx"],["BMW Z4","lixx"],
+["Toyota Hilux","vargo"],["Tesla Cybertruck","vargo"],["Mercedes-Benz G-Class Brabus","vargo"],["Mercedes-Benz GLS600 Maybach","vargo"],["Range Rover Velar","vargo"],["Cenis Mesa Jeep","vargo"],["Mercedes-Benz AMG GT63s","vargo"],["BMW 750li","vargo"],["BMW M5 F90 2021","vargo"],["Mercedes-Benz Classic","vargo"],["Mercedes-Benz S500","vargo"],["Mercedes-Benz AMG CLS 63","vargo"],["Rolls-Royce Dawn","vargo"],["Bentley Mulliner Bacalar","vargo"],["Mercedes-Benz G-Class","vargo"],["BMW X7 M60i","vargo"],["Lexus LX 570","vargo"],["Toyota Land Cruiser","vargo"],["Porsche Cayenne","vargo"],["FJ Cruiser","vargo"],["Chevrolet Suburban","vargo"],["Mammoth Patriot","vargo"],["Ford Raptor","vargo"],["Stretch","vargo"],["Golf GTI","vargo"],["Burrito","vargo"],
+["Peugeot 206","iran"],["Peugeot 405","iran"],["Nissan Zamyad","iran"],["Pride 111 EX","iran"],["Samand","iran"],["Peykan","iran"],["Peugeot Pars","iran"],["Pride 131","iran"],["Dena","iran"],["Xantia","iran"],["Peugeot 207 Panamera","iran"],["Journey","iran"],
+["Honda CBR 1000RR Repsol","bike"],["Honda CB1300","bike"],["Honda Click","bike"],["Bike","bike"],["BMX","bike"],["Mountain Bike","bike"],["Vespa","bike"],["Honda 125 Classic","bike"],["Freeway","bike"],["Dinka Enduro","bike"],["NRG","bike"],["Yamaha YZF R1","bike"]
+].map((x,i)=>({id:i+1,name:x[0],gallery:x[1]}));
+let activeFilter='lixx',cart=[];
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function renderProducts(){let q=document.getElementById('search').value.toLowerCase(),sort=document.getElementById('sort').value;let list=cars.filter(c=>c.gallery===activeFilter&&c.name.toLowerCase().includes(q));if(sort==='az')list.sort((a,b)=>a.name.localeCompare(b.name));if(sort==='za')list.sort((a,b)=>b.name.localeCompare(a.name));let root=document.getElementById('products');root.innerHTML=list.length?list.map(c=>`<article class="product"><div class="product-art"><span class="tag">${shopNames[c.gallery].toUpperCase()}</span><div class="car-icon">${c.gallery==='bike'?'🏍️':'🚘'}</div></div><div class="product-info"><h3>${c.name}</h3><p>خودروی منتخب Sniper Shop</p><div class="product-bottom"><span class="price">استعلام قیمت<small>قیمت با توجه به موجودی</small></span><button class="btn primary" onclick="showDetail(${c.id})">مشاهده و سفارش</button></div></div></article>`).join(''):'<div class="empty">موردی در این کارشاپ پیدا نشد.</div>';document.getElementById('currentShopTitle').textContent=shopNames[activeFilter];document.getElementById('currentShopCount').textContent=fa(list.length)+' مورد در این کارشاپ';}
+document.querySelectorAll('.shop-card').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.shop-card').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeFilter=b.dataset.shop;document.getElementById('search').value='';renderProducts()}));
+function openModal(id){const el=document.getElementById(id);el.classList.remove('closing');el.classList.add('show');document.body.style.overflow='hidden'}
+function closeModal(id){const el=document.getElementById(id);el.classList.add('closing');setTimeout(()=>{el.classList.remove('show','closing');if(!document.querySelector('.modal-backdrop.show'))document.body.style.overflow=''},260)}
+function backdropClose(e,id){if(e.target.id===id)closeModal(id)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-backdrop.show').forEach(m=>closeModal(m.id))});
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('reveal-in');revealObserver.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.section,.banner,.stats').forEach(el=>revealObserver.observe(el));
+function showDetail(id){let c=cars.find(x=>x.id===id);document.getElementById('detailTitle').textContent=c.name;document.getElementById('detailContent').innerHTML=`<div class="product-art" style="border-radius:12px;margin:15px 0"><div class="car-icon" style="font-size:95px">🚘</div></div><p>دسته‌بندی: ${shopNames[c.gallery]}</p><p>برای اطلاع از قیمت و موجودی این خودرو، آن را به فهرست درخواست اضافه کن.</p><button class="btn primary" onclick="addCart(${id})">افزودن به درخواست‌ها</button>`;openModal('detailModal')}
+function addCart(id){if(!cart.includes(id))cart.push(id);document.getElementById('cartCount').textContent=fa(cart.length);closeModal('detailModal');toast('خودرو به فهرست درخواست اضافه شد.')}
+function openCart(){let root=document.getElementById('cartContent');root.innerHTML=cart.length?cart.map(id=>{let c=cars.find(x=>x.id===id);return `<div class="cart-line"><span>${c.name}</span><button class="close" onclick="removeCart(${id})">حذف</button></div>`}).join('')+`<h4>ثبت درخواست استعلام</h4><input class="field" id="customerName" placeholder="نام شما"><input class="field" id="customerContact" placeholder="شماره تماس یا آیدی"><textarea class="field" id="customerNote" placeholder="توضیحات (اختیاری)"></textarea><button class="btn primary" onclick="submitOrder()">ثبت درخواست</button>`:'<p>سبد درخواست خالی است. از نمایشگاه خودرو انتخاب کن.</p>';openModal('cartModal')}
+function removeCart(id){cart=cart.filter(x=>x!==id);document.getElementById('cartCount').textContent=fa(cart.length);openCart()}
+function submitOrder(){let name=document.getElementById('customerName').value.trim(),contact=document.getElementById('customerContact').value.trim();if(!name||!contact){toast('نام و راه ارتباطی را وارد کن.');return}let order={name,contact,note:document.getElementById('customerNote').value,cars:cart.map(id=>cars.find(c=>c.id===id).name),date:new Date().toISOString()};let orders=JSON.parse(localStorage.getItem('sniperOrders')||'[]');orders.push(order);localStorage.setItem('sniperOrders',JSON.stringify(orders));cart=[];document.getElementById('cartCount').textContent='۰';closeModal('cartModal');toast('درخواست در همین مرورگر ذخیره شد. برای ارسال به مدیریت، بک‌اند لازم است.')}
+let toastTimer;function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',3200)}
+
+if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+ document.querySelectorAll('.product,.shop-card,.feature').forEach(card=>{
+  card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(950px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*8).toFixed(2)}deg) translateY(-5px) translateZ(8px)`});
+  card.addEventListener('pointerleave',()=>{card.style.transform=''});
+ });
+}
+
+document.getElementById('vehicleStat').textContent=fa(cars.length)+'+';document.getElementById('currentShopTitle').textContent=shopNames[activeFilter];renderProducts();
+</script>
+</body></html>
